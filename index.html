@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bojjagani Vasanthi - AI & Full-Stack</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for the dynamic background and overall aesthetic - DEEP PURPLE & PINK THEME */
+        :root {
+            --primary-color: #9333EA; /* Deep Purple */
+            --secondary-color: #EC4899; /* Pink-500 for secondary elements */
+            --bg-color: #17063A; /* Very Dark Purple/Black BG */
+            --card-bg: #2B0C52; /* Darker purple for section/cards - Mimics the main container color */
+            --text-color-primary: #f8fafc; /* Slate-50 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d011f; /* Dark background */
+            color: var(--text-color-primary);
+            overflow-x: hidden;
+            /* Background pattern mimicking the screenshot */
+            background-image: radial-gradient(#2B0C52 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        /* Hero text effect */
+        .hero-title {
+            animation: slideIn 1s ease-out forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Simple fade-in animation for scroll elements */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            transition-delay: var(--delay, 0s);
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Animation for floating blobs in the background */
+        @keyframes blob {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        .animate-blob {
+            animation: blob 7s infinite cubic-bezier(0.7, 0, 0.3, 1) alternate;
+        }
+        .animation-delay-2000 { animation-delay: 2s; }
+        
+        /* Animation for subtle element pulse/bounce */
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 0.4; }
+        }
+        .animate-pulse-slow { animation: pulse-slow 5s infinite ease-in-out; }
+
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+        .animate-bounce-slow { animation: bounce-slow 6s infinite ease-in-out; }
+
+        /* Custom Card Hover Effect with Purple/Pink Glow */
+        .project-card {
+            transition: all 0.3s ease-in-out;
+            border: 1px solid rgba(147, 51, 234, 0.1); 
+            background-color: var(--card-bg);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            /* Stronger Purple/Pink shadow on hover */
+            box-shadow: 0 10px 15px -3px rgba(147, 51, 234, 0.5), 0 4px 6px -2px rgba(236, 72, 153, 0.4);
+            border-color: var(--primary-color);
+        }
+        
+        /* Interactive Skill Grid - Base Styles */
+        .skill-item {
+            position: relative;
+            background-color: #2B0C52; /* Darker purple card */
+            border: 1px solid #4a148c; /* Darker purple border */
+            transition: all 0.3s ease;
+        }
+        .skill-item:hover {
+            background-color: #3f1a6f;
+            /* New Purple glow */
+            box-shadow: 0 0 15px var(--primary-color), inset 0 0 5px var(--primary-color);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        /* Styling for the circular avatar */
+        .avatar-container {
+            /* This div defines the circle size, border, and shadow */
+            width: 16rem; /* w-64 */
+            height: 16rem; /* h-64 */
+            
+            /* Responsive resizing for larger screens */
+            @media (min-width: 768px) {
+                width: 20rem; /* md:w-80 */
+                height: 20rem; /* md:h-80 */
+            }
+
+            border-radius: 9999px; /* rounded-full */
+            border: 4px solid var(--primary-color); /* border-4 border-primary-color */
+            border-opacity: 0.7; /* border-opacity-70 */
+            box-shadow: 0 25px 50px -12px rgba(147, 51, 234, 0.5); /* shadow-2xl shadow-primary-color/50 */
+            overflow: hidden; /* Crucial for clipping the image */
+        }
+        .avatar-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the circle without distortion */
+            /* Adjusted object-position to center the focus */
+            object-position: center; 
+            transition: transform 0.5s ease-in-out;
+        }
+        .avatar-image:hover {
+            transform: scale(1.05); /* Subtle zoom on hover */
+        }
+    </style>
+</head>
+<!-- New Pink selection color -->
+<body class="selection:bg-pink-500 selection:text-white">
+
+    <!-- Header & Hero Section -->
+    <header class="min-h-screen flex items-center justify-center relative overflow-hidden p-4">
+        
+        <!-- Navigation Bar (Glassy effect) -->
+        <nav class="absolute top-0 left-0 right-0 p-4 z-20">
+            <div class="max-w-6xl mx-auto flex justify-between items-center bg-white/10 backdrop-blur-md rounded-full px-6 py-3 border border-white/20 shadow-xl">
+                <div class="text-xl font-bold text-white tracking-widest">
+                    V. B.
+                </div>
+                <div class="hidden md:flex space-x-8 text-lg font-medium">
+                    <a href="#" class="text-white hover:text-secondary-color transition duration-200">Home</a>
+                    <a href="#projects" class="text-white hover:text-secondary-color transition duration-200">My Projects</a>
+                    <a href="#skills" class="text-white hover:text-secondary-color transition duration-200">Services</a>
+                    <a href="#contact" class="text-white hover:text-secondary-color transition duration-200">Contact</a>
+                </div>
+                <!-- Contact Button in Navbar -->
+                <a href="mailto:lararoy1321@gmail.com" class="px-5 py-2 bg-secondary-color text-white font-bold rounded-full transition duration-300 hover:bg-pink-600 shadow-md">
+                    Contact
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Abstract glowing shapes (mimics the screenshot's background details) -->
+        <div class="absolute inset-0 z-0 opacity-40">
+            <div class="w-96 h-96 bg-primary-color rounded-full mix-blend-multiply filter blur-3xl opacity-30 absolute top-10 left-1/4 animate-blob"></div>
+            <div class="w-80 h-80 bg-secondary-color rounded-full mix-blend-multiply filter blur-3xl opacity-30 absolute bottom-10 right-1/4 animate-blob animation-delay-2000"></div>
+        </div>
+        
+        <div class="z-10 max-w-6xl mx-auto w-full pt-20">
+            <!-- Glassy, Rounded Main Container (Hero Card) -->
+            <div class="bg-white/5 backdrop-blur-sm rounded-[3rem] p-8 md:p-16 border border-white/10 shadow-2xl shadow-purple-900/50">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    
+                    <!-- Left Column: Text Content -->
+                    <div class="text-left">
+                        <p class="text-sm text-secondary-color mb-2 uppercase tracking-widest font-medium hero-title" style="animation-delay: 0.2s;">
+                            WELCOME TO MY WORLD
+                        </p>
+                        <h2 class="text-5xl font-extrabold text-white leading-tight mb-4 hero-title" style="animation-delay: 0.4s;">
+                            Hi, I'm <span class="text-primary-color">Vasanthi</span>
+                        </h2>
+                        
+                        <!-- Accent: Purple/Pink Gradient Title -->
+                        <p class="text-3xl md:text-5xl font-extrabold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-primary-color to-secondary-color hero-title" style="animation-delay: 0.6s;">
+                            AI INTEGRATION ENGINEER
+                        </p>
+                        
+                        <p class="text-lg text-slate-300 hero-title mb-8" style="animation-delay: 0.8s;">
+                            Bridging Intelligence with Scalability. Passionate Computer Science specialist in Generative AI, Data Analysis, and Full-Stack Development. I transform data-driven insights into scalable web solutions.
+                        </p>
+                        
+                        <div class="space-x-4 hero-title" style="animation-delay: 1.0s;">
+                            <!-- Primary Button: Purple -->
+                            <a href="#projects" class="inline-block px-8 py-3 bg-primary-color hover:bg-purple-700 text-white font-bold rounded-xl transition duration-300 shadow-lg shadow-purple-900/50 transform hover:scale-105">My Projects</a>
+                            <!-- Secondary Button: Pink Outline -->
+                            <a href="Vasanthi_Bojjagani.pdf" download class="inline-block px-8 py-3 border border-secondary-color hover:bg-secondary-color text-secondary-color hover:text-white font-bold rounded-xl transition duration-300">Download Resume</a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Avatar Image -->
+                    <div class="relative flex justify-center md:justify-end">
+                        <!-- Circular Avatar Container -->
+                        <div class="avatar-container z-10">
+                            <!-- PASTE YOUR IMAGE'S FULL CONTENT FETCH ID HERE -->
+                            <img 
+                                src="https://i.pinimg.com/736x/25/6e/b0/256eb0878f3e06972c06e0c54cd4ebbf.jpg" 
+                                alt="Bojjagani Vasanthi Professional Avatar" 
+                                class="avatar-image"
+                                onerror="this.onerror=null; this.src='https://placehold.co/320x320/2B0C52/f8fafc?text=Image+Missing';" 
+                            >
+                        </div>
+                        
+                        <!-- Small floating element 1 (Pink/Square) -->
+                        <div class="absolute w-12 h-12 bg-secondary-color rounded-xl top-5 right-5 md:right-0 transform rotate-45 blur-sm opacity-70 animate-pulse-slow"></div>
+                        <!-- Small floating element 2 (Purple/Circle) -->
+                        <div class="absolute w-20 h-20 bg-primary-color rounded-full bottom-10 left-5 md:left-10 blur-md opacity-60 animate-bounce-slow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-16">
+        
+        <!-- About Me Section added below the Hero Card -->
+        <section id="about" class="mb-24 scroll-reveal" style="--delay: 0.2s;">
+            <div class="max-w-6xl mx-auto text-center p-6 md:p-8 bg-white/5 backdrop-blur-sm rounded-[3rem] border border-white/10 shadow-lg shadow-purple-900/50">
+                 <h2 class="text-3xl font-extrabold text-primary-color mb-4">About Me</h2>
+                 <p class="text-slate-300 text-xl max-w-4xl mx-auto">
+                    My expertise lies in integrating advanced Generative AI and Machine Learning models with robust full-stack infrastructure. I thrive on developing scalable, real-time web solutions that are powered by intelligent data insights, focusing on high accuracy and performance.
+                 </p>
+            </div>
+        </section>
+
+        <!-- Work Experience / Internship Section - Detailed -->
+        <section id="experience" class="mb-24 scroll-reveal" style="--delay: 0.2s;">
+            <h2 class="text-4xl font-extrabold text-center text-secondary-color mb-8">
+                PROFESSIONAL EXPERIENCE
+            </h2>
+            <div class="max-w-5xl mx-auto p-8 rounded-[2rem] border border-primary-color/50 shadow-2xl shadow-purple-900/50" style="background-color: var(--card-bg);">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 pb-4 border-b border-white/10">
+                    <div>
+                        <h3 class="text-3xl font-bold text-primary-color">EmpowerHer Web Development Internship</h3>
+                        <p class="text-lg text-slate-400">Masai School (KSIF & AVPN)</p>
+                    </div>
+                    <p class="text-lg font-semibold text-secondary-color mt-2 md:mt-0 md:text-right">
+                        SEP 2025 - Present
+                    </p>
+                </div>
+                <ul class="list-disc list-inside space-y-3 text-slate-300 text-lg ml-4">
+                    <li>Currently participating in an advanced web development program, focusing on Generative AI and Prompt Engineering.</li>
+                    <li>Gaining hands-on experience in full-stack technologies including: React.js, Node.js, Express.js, Supabase, and Tailwind CSS.</li>
+                    <li>Building AI-powered web projects and learning modern prompt engineering techniques for scalable web solutions.</li>
+                    <li>Engaging in a 2-month internship component to apply skills in real-world scenarios.</li>
+                </ul>
+                <div class="mt-6 flex justify-end">
+                    <span class="text-sm text-slate-500 italic">Full-Stack AI Integration Focus</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section - Dynamic Cards -->
+        <section id="projects" class="mb-24">
+            <!-- Accent: Deep Purple -->
+            <h2 class="text-5xl font-extrabold text-center text-primary-color mb-16 scroll-reveal" style="--delay: 0.2s;">
+                SELECTED WORK
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+
+                <!-- Project 1: Customer Churn Prediction (AI/ML Focus) -->
+                <div class="project-card rounded-xl p-8 scroll-reveal" style="--delay: 0.4s;">
+                    <!-- Accent: Deep Purple -->
+                    <div class="text-primary-color text-4xl mb-4 font-bold">
+                        Customer Churn Prediction
+                    </div>
+                    <p class="text-slate-500 text-sm mb-6">ML, Random Forest, Python | JUN 2024 - NOV 2024</p>
+                    <ul class="list-disc list-inside space-y-3 text-slate-300 text-lg">
+                        <li>Achieved 92% accuracy using a fine-tuned Random Forest Classifier.</li>
+                        <li>Improved churn detection by 15% reduction in false positives through feature importance analysis.</li>
+                        <li>Conducted preprocessing, training, and visualized insights using the confusion matrix.</li>
+                    </ul>
+                    <!-- Accent: Deep Purple -->
+                    <a href="#" class="mt-6 inline-block text-primary-color hover:text-white font-medium text-lg border-b border-primary-color/50 hover:border-primary-color transition duration-300">View Model Analysis →</a>
+                </div>
+
+                <!-- Project 2: Students Result Management System (Web Focus) -->
+                <div class="project-card rounded-xl p-8 scroll-reveal" style="--delay: 0.5s;">
+                    <!-- Accent: Deep Purple -->
+                    <div class="text-primary-color text-4xl mb-4 font-bold">
+                        Result Management System
+                    </div>
+                    <p class="text-slate-500 text-sm mb-6">Web, HTML, PHP, MySQL | FEB 2024 - AUG 2024</p>
+                    <ul class="list-disc list-inside space-y-3 text-slate-300 text-lg">
+                        <li>Engineered a real-time, secure web system for result access and mark upload.</li>
+                        <li>Enabled 50% faster processing of mid-semester marks compared to manual entry.</li>
+                        <li>Scalable architecture using PHP and MySQL, serving over 100+ students.</li>
+                    </ul>
+                    <!-- Accent: Deep Purple -->
+                    <a href="#" class="mt-6 inline-block text-primary-color hover:text-white font-medium text-lg border-b border-primary-color/50 hover:border-primary-color transition duration-300">See Live Demo →</a>
+                </div>
+                
+                <!-- NEW Project 3: Stock Market Analysis and Prediction -->
+                <div class="project-card rounded-xl p-8 scroll-reveal" style="--delay: 0.6s;">
+                    <!-- Accent: Deep Purple -->
+                    <div class="text-primary-color text-4xl mb-4 font-bold">
+                        Stock Market Analysis
+                    </div>
+                    <p class="text-slate-500 text-sm mb-6">Data Analysis, Python, Pandas, Matplotlib | MAR 2025</p>
+                    <ul class="list-disc list-inside space-y-3 text-slate-300 text-lg">
+                        <li>Built a Python tool using yFinance and Pandas to analyze 5000+ records of Apple stock data.</li>
+                        <li>Identified and visualized 3 major trading patterns through detailed Exploratory Data Analysis (EDA).</li>
+                        <li>Implemented a modular structure with data loader scripts and reproducible workflows managed via Git.</li>
+                    </ul>
+                    <!-- Accent: Deep Purple -->
+                    <a href="#" class="mt-6 inline-block text-primary-color hover:text-white font-medium text-lg border-b border-primary-color/50 hover:border-primary-color transition duration-300">View Data Visualizations →</a>
+                </div>
+                
+                <!-- NEW Project 4: Automated Report Generator -->
+                <div class="project-card rounded-xl p-8 scroll-reveal" style="--delay: 0.7s;">
+                    <!-- Accent: Deep Purple -->
+                    <div class="text-primary-color text-4xl mb-4 font-bold">
+                        Automated Report Generator
+                    </div>
+                    <p class="text-slate-500 text-sm mb-6">Python Automation, Data Preprocessing, Matplotlib | JUN 2025</p>
+                    <ul class="list-disc list-inside space-y-3 text-slate-300 text-lg">
+                        <li>Automated the business report generation pipeline, reducing manual effort by 70%.</li>
+                        <li>Processed structured CSV datasets of 10,000+ rows, including validation and missing value handling.</li>
+                        <li>Conducted EDA & visualization using Matplotlib/Seaborn; managed collaboration via GitHub.</li>
+                    </ul>
+                    <!-- Accent: Deep Purple -->
+                    <a href="#" class="mt-6 inline-block text-primary-color hover:text-white font-medium text-lg border-b border-primary-color/50 hover:border-primary-color transition duration-300">Explore Automation Script →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills - Interconnected Grid -->
+        <section id="skills" class="mb-24">
+            <!-- Accent: Deep Purple -->
+            <h2 class="text-4xl font-bold text-center text-primary-color mb-12 scroll-reveal" style="--delay: 0.4s;">Tech Stack</h2>
+            <!-- Updated grid layout to 3 columns on desktop for better fit with 9 skills -->
+            <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-4 p-6 rounded-xl border border-gray-700/50 scroll-reveal" style="--delay: 0.6s; background-color: var(--card-bg);">
+
+                <!-- Language 1: Python -->
+                <div class="skill-item p-4 rounded-lg text-center" data-category="language">
+                    <!-- Accent: Purple -->
+                    <span class="text-primary-color font-semibold text-xl">Python</span>
+                    <p class="text-xs text-slate-400 mt-1">ML/Data Language</p>
+                </div>
+                <!-- Language 2: Java (NEW) -->
+                <div class="skill-item p-4 rounded-lg text-center" data-category="language">
+                    <!-- Accent: Purple -->
+                    <span class="text-primary-color font-semibold text-xl">Java</span>
+                    <p class="text-xs text-slate-400 mt-1">Enterprise Development</p>
+                </div>
+                <!-- AI/ML 1: Random Forest -->
+                <div class="skill-item p-4 rounded-lg text-center" data-category="ai">
+                    <!-- Accent: Purple -->
+                    <span class="text-primary-color font-semibold text-xl">Random Forest</span>
+                    <p class="text-xs text-slate-400 mt-1">Classification Model</p>
+                </div>
+                
+                <!-- Web 1: React JS -->
+                <div class="skill-item p-4 rounded-lg text-center" data-category="web">
+                    <!-- Accent: Purple -->
+                    <span class="text-primary-color font-semibold text-xl">React JS</span>
+                    <p class="text-xs text-slate-400 mt-1">Front-end Library</p>
+                </div>
+                <!-- Web 2: Node.js / Express -->
+                <div class="skill-item p-4 rounded-lg text-center" data-category="web">
+                    <!-- Accent: Purple -->
+                    <span class="text-primary-color font-semibold text-xl">Node.js / Express</span>
+                    <p class="text-xs text-slate-400 mt-1">Backend Runtime</p>
+                </div>
+                <!-- Web 3: Tailwind CSS -->
+                <div class="skill-item p-4 rounded-lg text-center" data-category="web">
+                    <!-- Accent: Purple -->
+                    <span class="text-primary-color font-semibold text-xl">Tailwind CSS</span>
+                    <p class="text-xs text-slate-400 mt-1">Modern Styling</p>
+                </div>
+
+                <!-- Data 1: MongoDB -->
+                <div class="skill-item p-4 rounded-lg text-center" data-category="data">
+                    <!-- Accent: Purple -->
+                    <span class="text-primary-color font-semibold text-xl">MongoDB</span>
+                    <p class="text-xs text-slate-400 mt-1">NoSQL Database</p>
+                </div>
+                <!-- Data 2: Matplotlib/Seaborn -->
+                <div class="skill-item p-4 rounded-lg text-center" data-category="data">
+                    <!-- Accent: Purple -->
+                    <span class="text-primary-color font-semibold text-xl">Matplotlib/Seaborn</span>
+                    <p class="text-xs text-slate-400 mt-1">Visualization</p>
+                </div>
+                <!-- Tool 1: Git / GitHub -->
+                <div class="skill-item p-4 rounded-lg text-center" data-category="data">
+                    <!-- Accent: Purple -->
+                    <span class="text-primary-color font-semibold text-xl">Git / GitHub</span>
+                    <p class="text-xs text-slate-400 mt-1">Version Control</p>
+                </div>
+            </div>
+            <p class="text-center text-slate-600 mt-4 scroll-reveal" style="--delay: 0.8s;">Focusing on full-stack versatility for integrated solutions.</p>
+        </section>
+
+
+        <!-- Education & Contact Section (Simplified) -->
+        <section id="contact" class="text-center max-w-4xl mx-auto py-12">
+            <!-- Accent: Deep Purple -->
+            <h2 class="text-5xl font-extrabold text-primary-color mb-12 scroll-reveal" style="--delay: 0.2s;">
+                GET IN TOUCH
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8 mt-8">
+                <!-- Education Card -->
+                <div class="p-6 rounded-xl border border-slate-800/50 scroll-reveal" style="--delay: 0.4s; background-color: var(--card-bg);">
+                    <h3 class="text-2xl font-semibold text-white mb-2">Education</h3>
+                    <p class="text-slate-300 text-lg">B.Tech, CSE (AI & ML)</p>
+                    <p class="text-slate-400">JNTUH College of Engineering, Sulthanpur | CGPA: 8.4</p>
+                    <p class="mt-4 text-sm text-slate-600">Graduated SSC (10.0 CGPA) & Intermediate (97.6%)</p>
+                </div>
+                <!-- Contact Card -->
+                <div class="p-6 rounded-xl border border-slate-800/50 scroll-reveal" style="--delay: 0.5s; background-color: var(--card-bg);">
+                    <h3 class="text-2xl font-semibold text-white mb-2">Contact</h3>
+                    <p class="text-slate-300 text-lg">lararoy1321@gmail.com</p>
+                    <p class="text-slate-400">Organizing Committee Lead for annual college festival.</p>
+                    <!-- Button: Pink -->
+                    <a href="mailto:lararoy1321@gmail.com" class="mt-4 inline-block px-6 py-2 bg-secondary-color hover:bg-pink-600 text-white font-medium rounded-lg transition duration-300 transform hover:scale-105">
+                        SEND EMAIL
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 border-t border-gray-900 text-slate-600">
+        &copy; 2025 Bojjagani Vasanthi | AI & Full-Stack
+    </footer>
+
+    <!-- JavaScript for dynamic effects (Scroll Reveal) -->
+    <script>
+        // --- Scroll Reveal Animation ---
+        const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+
+        function checkScroll() {
+            const viewportHeight = window.innerHeight;
+            scrollRevealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                // Check if element is in the viewport (20% up from the bottom)
+                if (rect.top < viewportHeight * 0.85 && rect.bottom > 0) {
+                    el.classList.add('visible');
+                } else {
+                    // Optional: remove visible class on scroll out
+                    // el.classList.remove('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll); // Check on load
+        
+        
+        // --- Interactive Skill Grid Connection Effect (Conceptual) ---
+        // Updated to use Deep Purple colors for visualization
+        const skillItems = document.querySelectorAll('.skill-item');
+        
+        skillItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const category = item.getAttribute('data-category');
+                
+                // Highlight skills in the same category with a vibrant border
+                skillItems.forEach(otherItem => {
+                    if (otherItem.getAttribute('data-category') === category) {
+                        // All categories use the primary Purple color for highlight
+                        otherItem.style.borderColor = 'var(--primary-color)';
+                        otherItem.style.borderWidth = '2px';
+                    }
+                });
+            });
+
+            item.addEventListener('mouseleave', () => {
+                // Remove all custom border styles
+                skillItems.forEach(otherItem => {
+                    otherItem.style.borderColor = '#4a148c'; /* Neutral dark border */
+                    otherItem.style.borderWidth = '1px';
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
